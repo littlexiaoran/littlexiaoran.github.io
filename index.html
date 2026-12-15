@@ -3,134 +3,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b13">
+  <meta name="theme-color" content="#181818">
   <title>LittleXiaoRan</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #070b13;
-      --line: rgba(156, 183, 211, 0.16);
-      --text: #edf7ff;
-      --muted: #8a9bb0;
-      --mint: #64fbd2;
+      --page: #181818;
+      --panel: #242424;
+      --raised: #2c2c2c;
+      --control: #343434;
+      --control-hover: #3d3d3d;
+      --border: #3a3a3a;
+      --border-soft: #303030;
+      --text: #f2f2f2;
+      --muted: #a5a5a5;
+      --subtle: #848484;
+      --accent: #7dffe0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-synthesis: none;
     }
 
     * { box-sizing: border-box; }
 
-    html, body { margin: 0; width: 100%; height: 100%; }
+    html, body { margin: 0; width: 100%; min-height: 100%; }
 
     body {
-      display: flex;
-      flex-direction: column;
+      min-width: 300px;
       min-height: 100dvh;
-      background: radial-gradient(circle at 50% -20%, #14233b 0, var(--bg) 48%, #05070d 100%);
+      background: var(--page);
       color: var(--text);
-      font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+    .shell {
+      width: min(900px, 100%);
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+    }
 
     .topbar {
-      min-height: 72px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      padding: 28px clamp(24px, 5vw, 72px) 0;
+      gap: 16px;
+      margin-bottom: 30px;
     }
 
-    .brand { display: flex; flex-direction: column; gap: 2px; }
-    .brand strong { font-size: clamp(26px, 3.4vw, 36px); font-weight: 750; letter-spacing: 0.08em; }
-    .brand strong span { color: var(--mint); }
+    .brand { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .brand strong { font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: 0.04em; }
+    .brand strong span { color: var(--accent); }
 
-    .links { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
-    .links a {
-      padding: 6px 12px;
-      border: 1px solid rgba(130, 159, 181, 0.18);
-      border-radius: 8px;
-      color: #8ba1b4;
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      corner-shape: squircle;
+      background: var(--control);
+      color: #d6d6d6;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+    .chip:hover { background: var(--control-hover); border-color: #4a4a4a; color: #fff; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--muted);
       font-size: 12px;
-      letter-spacing: 0.08em;
-      transition: color 160ms ease, border-color 160ms ease;
+      font-weight: 650;
+      letter-spacing: 0.16em;
     }
-    .links a:hover { color: var(--mint); border-color: rgba(100, 251, 210, 0.55); }
-    .links a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-
-    .lang-toggle {
-      align-self: flex-start;
-      margin-top: 4px;
-      padding: 6px 12px;
-      border: 1px solid rgba(130, 159, 181, 0.18);
-      border-radius: 8px;
-      background: transparent;
-      color: #8ba1b4;
-      font-family: inherit;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      transition: color 160ms ease, border-color 160ms ease;
-    }
-    .lang-toggle:hover { color: var(--mint); border-color: rgba(100, 251, 210, 0.55); }
-    .lang-toggle:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-
-    main {
-      padding: 28px clamp(24px, 5vw, 72px) 40px;
-    }
-
-    .eyebrow { margin: 0 0 16px; color: var(--mint); font-size: 11px; font-weight: 700; letter-spacing: 0.25em; }
 
     .games {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 320px));
-      gap: 14px;
-      width: 100%;
-      justify-content: start;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .game-card {
+    .game-row {
       position: relative;
-      min-height: 164px;
-      padding: 16px 16px 36px;
-      border: 1px solid rgba(130, 159, 181, 0.18);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 74px;
+      padding: 12px 16px;
+      border: 1px solid transparent;
+      border-radius: 16px;
+      corner-shape: squircle;
+      background: var(--raised);
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+    .game-row:hover { background: #303030; border-color: #4a4a4a; }
+
+    .row-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border: 1px solid #454545;
+      border-radius: 14px;
+      corner-shape: squircle;
+      background: #3a3a3a;
+      color: #dedede;
+    }
+    .row-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .row-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .row-name { overflow: hidden; color: var(--accent); font-size: 15px; font-weight: 650; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+    .row-en { overflow: hidden; color: var(--muted); font-size: 11px; letter-spacing: 0.14em; line-height: 1.4; text-overflow: ellipsis; white-space: nowrap; }
+    html[lang="en"] .row-en { letter-spacing: 0.1em; }
+
+    .row-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--border-soft);
       border-radius: 12px;
-      background: rgba(17, 28, 43, 0.92);
-      text-align: left;
-      transition: transform 160ms ease, border-color 160ms ease;
+      corner-shape: squircle;
+      background: var(--control);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
     }
+    .badge:hover { background: var(--control-hover); border-color: #4a4a4a; }
+    .badge.play { border-color: transparent; background: var(--text); color: #202020; }
+    .badge.play:hover { background: #ffffff; }
 
-    .game-card:hover { transform: translateY(-3px); border-color: rgba(100, 251, 210, 0.55); }
-    .card-cover:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+    .row-cover { position: absolute; inset: 0; border-radius: 16px; corner-shape: squircle; }
+    .row-cover:focus-visible { outline-offset: 3px; }
 
-    .game-swatch {
-      display: block;
-      width: 100%;
-      height: 5px;
-      margin-bottom: 13px;
-      border-radius: 4px;
-      background: var(--swatch, var(--mint));
-      box-shadow: 0 0 12px color-mix(in srgb, var(--swatch, var(--mint)) 40%, transparent);
-    }
-
-    .game-card strong { display: block; font-size: 18px; letter-spacing: 0.04em; }
-    .game-en { display: block; margin-top: 4px; color: #64768d; font-size: 10px; letter-spacing: 0.22em; }
-    html[lang="en"] .game-en { letter-spacing: 0.12em; }
-    .game-card p { margin: 10px 0 0; color: #8ba1b4; font-size: 12px; line-height: 1.7; }
-    .card-cover { position: absolute; inset: 0; border-radius: 12px; }
-    .game-badges { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 12px; z-index: 2; }
-    .game-github { position: absolute; left: 12px; bottom: 10px; color: #64768d; font-size: 10px; letter-spacing: 0.1em; z-index: 2; transition: color 160ms ease; }
-    .game-github:hover { color: var(--mint); }
-    .game-github:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-    .game-badge { color: var(--mint); font-size: 10px; letter-spacing: 0.1em; transition: color 160ms ease; }
-    .game-badge:hover { color: #fff; }
-    .game-badge.itch { color: #f5c96b; }
-    .game-badge.itch:hover { color: #ffe3a3; }
-    .game-badge:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
-
-    @media (max-width: 760px) {
-      .topbar { min-height: 56px; padding: 18px 14px 0; }
-      .brand strong { font-size: 24px; }
-      main { padding: 20px 14px 32px; }
-      .games { grid-template-columns: 1fr; }
+    @media (max-width: 640px) {
+      .shell { padding: 18px 14px 32px; }
+      .topbar { margin-bottom: 24px; }
+      .brand strong { font-size: 23px; }
+      .game-row { flex-wrap: wrap; row-gap: 10px; min-height: 0; padding: 12px 14px; }
+      .row-name { font-size: 14px; }
+      .row-actions { width: 100%; justify-content: flex-end; }
+      .badge { height: 34px; padding: 0 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -141,7 +185,7 @@
       position: fixed; inset: 0;
       display: flex; align-items: center; justify-content: center;
       padding: 20px;
-      background: rgba(4, 6, 12, 0.7);
+      background: rgba(0, 0, 0, 0.62);
       -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
       z-index: 100;
@@ -151,137 +195,157 @@
     }
     .ee-overlay.open { opacity: 1; pointer-events: auto; }
 
-    .ee-card {
-      filter: drop-shadow(0 0 1.2px rgba(100, 251, 210, 0.45))
-              drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55))
-              drop-shadow(0 0 24px rgba(100, 251, 210, 0.16));
-    }
+    .ee-card { width: fit-content; max-width: 100%; }
 
     .ee-modal {
       width: fit-content;
       max-width: min(86vw, 460px);
       padding: 30px 26px 26px;
-      background: linear-gradient(155deg, #16263f 0%, #0b1220 100%);
+      border: 0;
+      background: var(--raised);
       border-radius: 22px;
       text-align: center;
     }
     .ee-modal p { margin: 0; color: var(--text); font-size: clamp(17px, 5vw, 21px); line-height: 1.7; letter-spacing: 0.02em; }
-    .ee-modal p b { color: var(--mint); font-weight: 650; }
+    .ee-modal p b { color: var(--accent); font-weight: 650; }
     @media (min-width: 560px) {
       .ee-modal p { white-space: nowrap; }
     }
 
     .ee-close {
       margin-top: 20px;
-      padding: 7px 22px;
-      border: 1px solid rgba(130, 159, 181, 0.28);
-      border-radius: 999px;
-      background: transparent;
-      color: #8ba1b4;
-      font-family: inherit;
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transition: color 160ms ease, border-color 160ms ease;
+      min-height: 38px;
+      padding: 0 22px;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      corner-shape: squircle;
+      background: var(--control);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      transition: background-color 120ms ease, border-color 120ms ease;
     }
-    .ee-close:hover { color: var(--mint); border-color: rgba(100, 251, 210, 0.55); }
-    .ee-close:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .ee-close:hover { background: var(--control-hover); border-color: #4a4a4a; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <strong>Little<span>XiaoRan</span></strong>
-      <nav class="links" aria-label="外部链接">
-        <a href="https://littlexiaoran.itch.io/" target="_blank" rel="noopener">itch.io</a>
-        <a href="https://github.com/littlexiaoran" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-    <button type="button" class="lang-toggle" id="langBtn" aria-label="切换为英文">中文</button>
-  </header>
-  <main>
-    <p class="eyebrow">GAMES</p>
-    <section class="games" aria-label="游戏列表">
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true"></span>
-        <strong data-zh="星环突围" data-en="STAR RING BREAKOUT">星环突围</strong>
-        <span class="game-en" data-zh="STAR RING BREAKOUT" data-en="星环突围">STAR RING BREAKOUT</span>
-        <p data-zh="五波进攻 · 随机强化 · 动态首领" data-en="FIVE WAVES · RANDOM UPGRADES · DYNAMIC BOSS">五波进攻 · 随机强化 · 动态首领</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/star-ring-breakout/" target="_blank" rel="noopener" aria-label="星环突围 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/star-ring-breakout" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge itch" href="https://littlexiaoran.itch.io/star-ring-breakout" target="_blank" rel="noopener">ITCH.IO ›</a>
-          <a class="game-badge" href="https://littlexiaoran.github.io/star-ring-breakout/" target="_blank" rel="noopener">PLAY ›</a>
-        </div>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong>Little<span>XiaoRan</span></strong>
+        <nav class="links" aria-label="外部链接">
+          <a class="chip" href="https://littlexiaoran.itch.io/" target="_blank" rel="noopener">itch.io</a>
+          <a class="chip" href="https://github.com/littlexiaoran" target="_blank" rel="noopener">GitHub</a>
+        </nav>
       </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #4dd7ff"></span>
-        <strong data-zh="67射手" data-en="67 SHOOTER">67射手</strong>
-        <span class="game-en" data-zh="67 SHOOTER" data-en="67射手">67 SHOOTER</span>
-        <p data-zh="光标瞄准 · 长按连射 · 弹道追踪" data-en="CURSOR AIM · HOLD TO FIRE · TRACKING SHOTS">光标瞄准 · 长按连射 · 弹道追踪</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/67-shooter/" target="_blank" rel="noopener" aria-label="67射手 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/67-shooter" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/67-shooter/" target="_blank" rel="noopener">PLAY ›</a>
+      <button type="button" class="chip" id="langBtn" aria-label="切换为英文">中文</button>
+    </header>
+    <main>
+      <p class="eyebrow">GAMES</p>
+      <section class="games" aria-label="游戏列表">
+        <div class="game-row" style="--accent: #7dffe0">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="星环突围" data-en="STAR RING BREAKOUT">星环突围</strong>
+            <span class="row-en" data-zh="STAR RING BREAKOUT" data-en="星环突围">STAR RING BREAKOUT</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://littlexiaoran.itch.io/star-ring-breakout" target="_blank" rel="noopener">ITCH.IO ›</a>
+            <a class="badge" href="https://github.com/littlexiaoran/star-ring-breakout" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/star-ring-breakout/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/star-ring-breakout/" target="_blank" rel="noopener" aria-label="星环突围 网页版"></a>
         </div>
-      </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #f0d9a8"></span>
-        <strong data-zh="抽签" data-en="LUCK DRAW">抽签</strong>
-        <span class="game-en" data-zh="LUCK DRAW" data-en="抽签">LUCK DRAW</span>
-        <p data-zh="摇签解运 · 六档签文 · 运势统计" data-en="SHAKE & DRAW · SIX-TIER FORTUNES · DRAW STATS">摇签解运 · 六档签文 · 运势统计</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/luck-draw/" target="_blank" rel="noopener" aria-label="抽签 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/luck-draw" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/luck-draw/" target="_blank" rel="noopener">PLAY ›</a>
+        <div class="game-row" style="--accent: #74e1ff">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5"/><circle cx="12" cy="12" r="1"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="67射手" data-en="67 SHOOTER">67射手</strong>
+            <span class="row-en" data-zh="67 SHOOTER" data-en="67射手">67 SHOOTER</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/67-shooter" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/67-shooter/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/67-shooter/" target="_blank" rel="noopener" aria-label="67射手 网页版"></a>
         </div>
-      </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #b58863"></span>
-        <strong data-zh="国际象棋" data-en="CHESS">国际象棋</strong>
-        <span class="game-en" data-zh="CHESS" data-en="国际象棋">CHESS</span>
-        <p data-zh="双人对战 · 人机对战 · 完整规则" data-en="TWO PLAYERS · VS AI · FULL RULES">双人对战 · 人机对战 · 完整规则</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/chess/" target="_blank" rel="noopener" aria-label="国际象棋 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/chess" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/chess/" target="_blank" rel="noopener">PLAY ›</a>
+        <div class="game-row" style="--accent: #ffe4b0">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 3.5 10.5 12M12 2.5V12M15 3.5 13.5 12"/><path d="M6 12h12l-1.5 8.5h-9L6 12Z"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="抽签" data-en="LUCK DRAW">抽签</strong>
+            <span class="row-en" data-zh="LUCK DRAW" data-en="抽签">LUCK DRAW</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/luck-draw" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/luck-draw/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/luck-draw/" target="_blank" rel="noopener" aria-label="抽签 网页版"></a>
         </div>
-      </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #7dff9b"></span>
-        <strong data-zh="3D迷宫" data-en="3D MAZE">3D迷宫</strong>
-        <span class="game-en" data-zh="3D MAZE" data-en="3D迷宫">3D MAZE</span>
-        <p data-zh="第一人称 · 5道关卡 · 钥匙寻门" data-en="FIRST PERSON · 5 LEVELS · KEYS & DOORS">第一人称 · 5道关卡 · 钥匙寻门</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/3d-maze/" target="_blank" rel="noopener" aria-label="3D迷宫 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/3d-maze" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/3d-maze/" target="_blank" rel="noopener">PLAY ›</a>
+        <div class="game-row" style="--accent: #d9ad85">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/><path d="M9.5 17c0-3 1.5-4 1.5-6.5h2c0 2.5 1.5 3.5 1.5 6.5"/><path d="M6.5 20.5h11M8 17h8"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="国际象棋" data-en="CHESS">国际象棋</strong>
+            <span class="row-en" data-zh="CHESS" data-en="国际象棋">CHESS</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/chess" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/chess/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/chess/" target="_blank" rel="noopener" aria-label="国际象棋 网页版"></a>
         </div>
-      </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #4f6ef7"></span>
-        <strong data-zh="英语听力模拟器" data-en="EN-LISTEN-SIM">英语听力模拟器</strong>
-        <span class="game-en" data-zh="EN-LISTEN-SIM" data-en="英语听力模拟器">EN-LISTEN-SIM</span>
-        <p data-zh="上传音频 · 五档噪音 · 本地处理" data-en="UPLOAD AUDIO · FIVE NOISE TYPES · LOCAL PROCESSING">上传音频 · 五档噪音 · 本地处理</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/en-listen-sim/" target="_blank" rel="noopener" aria-label="英语听力模拟器 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/en-listen-sim" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/en-listen-sim/" target="_blank" rel="noopener">PLAY ›</a>
+        <div class="game-row" style="--accent: #8dffab">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.5 7.5h5v4H9v5h7.5V9"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="3D迷宫" data-en="3D MAZE">3D迷宫</strong>
+            <span class="row-en" data-zh="3D MAZE" data-en="3D迷宫">3D MAZE</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/3d-maze" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/3d-maze/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/3d-maze/" target="_blank" rel="noopener" aria-label="3D迷宫 网页版"></a>
         </div>
-      </div>
-      <div class="game-card">
-        <span class="game-swatch" aria-hidden="true" style="--swatch: #b48cff"></span>
-        <strong data-zh="XR播放器" data-en="XR PLAYER">XR播放器</strong>
-        <span class="game-en" data-zh="XR PLAYER" data-en="XR播放器">XR PLAYER</span>
-        <p data-zh="本地音频 · 倍速播放 · 断点续播" data-en="LOCAL AUDIO · PLAYBACK SPEED · RESUME POSITION">本地音频 · 倍速播放 · 断点续播</p>
-        <a class="card-cover" href="https://littlexiaoran.github.io/xr-player/" target="_blank" rel="noopener" aria-label="XR播放器 网页版"></a>
-        <a class="game-github" href="https://github.com/littlexiaoran/xr-player" target="_blank" rel="noopener">GITHUB ›</a>
-        <div class="game-badges">
-          <a class="game-badge" href="https://littlexiaoran.github.io/xr-player/" target="_blank" rel="noopener">PLAY ›</a>
+        <div class="game-row" style="--accent: #7f97ff">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="2"/><rect x="16.5" y="13" width="4" height="7" rx="2"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="英语听力模拟器" data-en="EN-LISTEN-SIM">英语听力模拟器</strong>
+            <span class="row-en" data-zh="EN-LISTEN-SIM" data-en="英语听力模拟器">EN-LISTEN-SIM</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/en-listen-sim" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/en-listen-sim/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/en-listen-sim/" target="_blank" rel="noopener" aria-label="英语听力模拟器 网页版"></a>
         </div>
-      </div>
-    </section>
-  </main>
+        <div class="game-row" style="--accent: #c9a8ff">
+          <span class="row-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2"/><ellipse cx="16.5" cy="16" rx="2.5" ry="2"/></svg>
+          </span>
+          <span class="row-copy">
+            <strong class="row-name" data-zh="XR播放器" data-en="XR PLAYER">XR播放器</strong>
+            <span class="row-en" data-zh="XR PLAYER" data-en="XR播放器">XR PLAYER</span>
+          </span>
+          <div class="row-actions">
+            <a class="badge" href="https://github.com/littlexiaoran/xr-player" target="_blank" rel="noopener">GITHUB ›</a>
+            <a class="badge play" href="https://littlexiaoran.github.io/xr-player/" target="_blank" rel="noopener">PLAY ›</a>
+          </div>
+          <a class="row-cover" href="https://littlexiaoran.github.io/xr-player/" target="_blank" rel="noopener" aria-label="XR播放器 网页版"></a>
+        </div>
+      </section>
+    </main>
+  </div>
   <div class="ee-overlay" id="eeOverlay" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="ee-card">
       <div class="ee-modal" id="eeModal">
