@@ -14,6 +14,7 @@
 | 国际象棋 · CHESS | 双人对战、四档人机对战，完整规则 | https://littlexiaoran.github.io/chess/ |
 | 3D 迷宫 · 3D MAZE | 第一人称迷宫，五关寻钥匙开门 | https://littlexiaoran.github.io/3d-maze/ |
 | 英语听力模拟器 · EN-LISTEN-SIM | 上传音频、叠加五类噪音、本地导出 | https://littlexiaoran.github.io/en-listen-sim/ |
+| XR 播放器 · XR PLAYER | 本地音频播放：倍速、随机/循环、定时关闭、断点续播 | https://littlexiaoran.github.io/xr-player/ |
 
 星环突围另有 itch.io 页面：https://littlexiaoran.itch.io/star-ring-breakout
 
